@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-grey-15: #262625;
+  --color-white-97: #f7f7f8;
+  --color-white-95: #f1f1f3;
+  --color-white-99: #fcfcfd;
+  --color-orange-50: #ff9500;
+  --color-orange-90: #ffeacc;
+  --color-orange-70: #ffbf66;
+  --color-orange-75: #ffca80;
+  --color-orange-97: #fff9f0;
+  --font-dmSans: "DM Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply font-dmSans text-grey-15 bg-white-97;
+  }
+}
+
+@layer utilities {
+  .container {
+    @apply mx-auto px-4 sm:max-w-[540px] md:max-w-[720px] lg:max-w-[960px] xl:max-w-[1130px] 2xl:max-w-[1380px];
+  }
+  button {
+    @apply block cursor-pointer;
+  }
+  p {
+    @apply text-sm leading-normal md:text-base lg:text-lg;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply leading-tight font-semibold text-balance;
+  }
+  .section {
+    @apply pt-20 lg:mt-32;
+  }
+  h2 {
+    @apply text-2xl md:text-3xl lg:text-4xl;
+  }
+  h4 {
+    @apply text-2xl lg:text-[22px];
+  }
+}
+
+@layer components {
+  .primary-btn {
+    @apply rounded-lg bg-orange-50 px-8 py-4 font-semibold text-white transition-colors hover:bg-orange-50/90;
+  }
+  .secondary-btn {
+    @apply border-white-95 hover:bg-orange-90 rounded-md border bg-white px-8 py-4 transition-colors;
+  }
+  .play-btn {
+    animation: 2s pulseAni ease infinite;
+  }
+  @keyframes pulseAni {
+    0% {
+      box-shadow: 0 0 0 white;
+    }
+    100% {
+      box-shadow: 0 0 0 20px transparent;
+    }
+  }
+}
+
+@layer components {
+  .primary-btn {
+    @apply rounded-lg bg-orange-50 px-8 py-4 font-semibold text-white hover:bg-orange-50/90;
+  }
+
+  .secondary-btn {
+    @apply border-white-95 hover:bg-orange-90 rounded-md border px-8 py-4 transition-colors;
+  }
+
+  .play-btn {
+    animation: 2s pulseBtn ease infinite;
+  }
+
+  @keyframes pulseBtn {
+    0% {
+      box-shadow: 0 0 white;
+    }
+    100% {
+      box-shadow: 0 0 0 20px transparent;
+    }
+  }
+}
+
+/* Header */
+.navbar {
+  @apply fixed top-0 left-0 z-40 flex h-screen w-full -translate-y-full flex-col items-center justify-center bg-white transition-transform lg:hidden;
+}
+
+.navbar.active {
+  @apply translate-y-0;
+}
